@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/style.qss</file>
+        <file alias="resources/icon.svg">../packaging/icon.svg</file>
+    </qresource>
+</RCC>

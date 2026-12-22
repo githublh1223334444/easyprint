@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=EasyPrint
+Name[zh_CN]=易印
+Comment=EasyPrint printer manager
+Comment[zh_CN]=易印 - 打印机管理工具
+Exec=/opt/easyprint/easyprint
+Icon=easyprint
+Terminal=false
+Categories=Utility;
+StartupNotify=true

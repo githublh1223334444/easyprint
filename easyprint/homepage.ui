@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>HomePage</class>
+ <widget class="QWidget" name="HomePage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>940</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="leftMargin"><number>32</number></property>
+   <property name="topMargin"><number>28</number></property>
+   <property name="rightMargin"><number>32</number></property>
+   <property name="bottomMargin"><number>24</number></property>
+   <property name="spacing"><number>18</number></property>
+
+   <!-- ===== 页面标题 ===== -->
+   <item>
+    <layout class="QVBoxLayout" name="titleLayout">
+     <property name="spacing"><number>4</number></property>
+     <item>
+      <widget class="QLabel" name="lblHomeTitle">
+       <property name="text"><string>打印工作台</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lblHomeSubtitle">
+       <property name="text"><string>连接打印机，输入内容即可打印</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+   <!-- ===== 打印机状态卡片 ===== -->
+   <item>
+    <widget class="QFrame" name="cardPrinter">
+     <property name="minimumSize">
+      <size><width>0</width><height>88</height></size>
+     </property>
+     <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+     <property name="card" stdset="0"><string>true</string></property>
+     <layout class="QHBoxLayout" name="printerLayout">
+      <property name="leftMargin"><number>20</number></property>
+      <property name="topMargin"><number>16</number></property>
+      <property name="rightMargin"><number>20</number></property>
+      <property name="bottomMargin"><number>16</number></property>
+      <property name="spacing"><number>14</number></property>
+      <item>
+       <widget class="QLabel" name="lblStatusDot">
+        <property name="minimumSize"><size><width>12</width><height>12</height></size></property>
+        <property name="maximumSize"><size><width>12</width><height>12</height></size></property>
+        <property name="state" stdset="0"><string>off</string></property>
+        <property name="text"><string/></property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="printerInfoLayout">
+        <property name="spacing"><number>4</number></property>
+        <item>
+         <widget class="QLabel" name="lblPrinterName">
+          <property name="text"><string>未连接打印机</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblPrinterDetail">
+          <property name="text"><string>请先连接打印机，或切换到其他打印机</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="printerSpacer">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint"><size><width>40</width><height>20</height></size></property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnPrintTest">
+        <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        <property name="text"><string>打印测试页</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnSwitchPrinter">
+        <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        <property name="text"><string>切换打印机</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnHomeConnect">
+        <property name="minimumSize"><size><width>108</width><height>0</height></size></property>
+        <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        <property name="text"><string>连接打印机</string></property>
+        <property name="variant" stdset="0"><string>primary</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- ===== 打印内容卡片 ===== -->
+   <item>
+    <widget class="QFrame" name="cardContent">
+     <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+     <property name="card" stdset="0"><string>true</string></property>
+     <layout class="QVBoxLayout" name="contentLayout">
+      <property name="leftMargin"><number>24</number></property>
+      <property name="topMargin"><number>20</number></property>
+      <property name="rightMargin"><number>24</number></property>
+      <property name="bottomMargin"><number>20</number></property>
+      <property name="spacing"><number>14</number></property>
+
+      <item>
+       <widget class="QLabel" name="lblPrintSection">
+        <property name="text"><string>打印内容</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="editPrintTitle">
+        <property name="placeholderText"><string>标题（可选），例如：欢迎光临</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTextEdit" name="editPrintBody">
+        <property name="minimumSize"><size><width>0</width><height>220</height></size></property>
+        <property name="placeholderText"><string>请输入需要打印的文字内容</string></property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="printActions">
+        <property name="spacing"><number>14</number></property>
+        <item>
+         <widget class="QPushButton" name="btnPrint">
+          <property name="minimumSize"><size><width>168</width><height>44</height></size></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+          <property name="text"><string>立即打印</string></property>
+          <property name="variant" stdset="0"><string>primary</string></property>
+          <property name="large" stdset="0"><string>true</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblPrintTip">
+          <property name="text"><string>内容将直接发送到当前连接的打印机</string></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="printActionsSpacer">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="sizeHint"><size><width>40</width><height>20</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- ===== 底部提示 ===== -->
+   <item>
+    <widget class="QLabel" name="lblHomeNotice">
+     <property name="text"><string>准备就绪</string></property>
+     <property name="level" stdset="0"><string>info</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

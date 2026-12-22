@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1160</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>易印 EasyPrint</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="rootLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+
+    <!-- ===== 左侧导航栏 ===== -->
+    <item>
+     <widget class="QWidget" name="sidebar">
+      <property name="minimumSize"><size><width>196</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>196</width><height>16777215</height></size></property>
+      <layout class="QVBoxLayout" name="sidebarLayout">
+       <property name="spacing"><number>6</number></property>
+       <property name="leftMargin"><number>18</number></property>
+       <property name="topMargin"><number>28</number></property>
+       <property name="rightMargin"><number>18</number></property>
+       <property name="bottomMargin"><number>20</number></property>
+       <item>
+        <widget class="QLabel" name="lblLogo">
+         <property name="text"><string>易印</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblLogoSub">
+         <property name="text"><string>EasyPrint</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="logoSpacer">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+         <property name="sizeHint"><size><width>20</width><height>28</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavHome">
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>打印</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavSettings">
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>设置</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sidebarSpacer">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblSideVersion">
+         <property name="text"><string>版本 1.0.0</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- ===== 右侧页面区 ===== -->
+    <item>
+     <widget class="QStackedWidget" name="stackPages">
+      <property name="currentIndex"><number>0</number></property>
+
+      <!-- ===== 首页：打印工作台 ===== -->
+      <widget class="HomePage" name="homePage"/>
+
+      <!-- ===== 设置：原有指令调试界面 ===== -->
+      <widget class="QWidget" name="pageSettings">
+       <layout class="QVBoxLayout" name="settingsLayout">
+        <property name="leftMargin"><number>24</number></property>
+        <property name="topMargin"><number>24</number></property>
+        <property name="rightMargin"><number>24</number></property>
+        <property name="bottomMargin"><number>20</number></property>
+        <property name="spacing"><number>14</number></property>
+
+        <!-- 设置页标题 -->
+        <item>
+         <layout class="QHBoxLayout" name="settingsHeader">
+          <item>
+           <layout class="QVBoxLayout" name="settingsTitleLayout">
+            <property name="spacing"><number>4</number></property>
+            <item>
+             <widget class="QLabel" name="lblSettingsTitle">
+              <property name="text"><string>设置与调试</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblSettingsSubtitle">
+              <property name="text"><string>指令测试、通信日志与打印机配置管理</string></property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="settingsHeaderSpacer">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnManagePrinters">
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="text"><string>打印机管理</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <!-- 连接管理 -->
+        <item>
+         <widget class="QGroupBox" name="grpConnection">
+          <property name="title"><string>连接管理</string></property>
+          <layout class="QGridLayout" name="connLayout">
+           <property name="horizontalSpacing"><number>10</number></property>
+           <property name="verticalSpacing"><number>10</number></property>
+           <item row="0" column="0">
+            <widget class="QLabel" name="lblConnType"><property name="text"><string>连接方式:</string></property></widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="cmbConnType">
+             <item><property name="text"><string>USB</string></property></item>
+             <item><property name="text"><string>网络 (TCP)</string></property></item>
+             <item><property name="text"><string>串口</string></property></item>
+            </widget>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="lblDevice"><property name="text"><string>设备/地址:</string></property></widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QComboBox" name="cmbDevice">
+             <property name="editable"><bool>true</bool></property>
+             <item><property name="text"><string>/dev/usb/lp0</string></property></item>
+            </widget>
+           </item>
+           <item row="0" column="4">
+            <widget class="QLabel" name="lblPort"><property name="text"><string>端口:</string></property></widget>
+           </item>
+           <item row="0" column="5">
+            <widget class="QSpinBox" name="spinPort">
+             <property name="minimum"><number>1</number></property>
+             <property name="maximum"><number>65535</number></property>
+             <property name="value"><number>9100</number></property>
+            </widget>
+           </item>
+           <item row="0" column="6">
+            <widget class="QLabel" name="lblBaud"><property name="text"><string>波特率:</string></property></widget>
+           </item>
+           <item row="0" column="7">
+            <widget class="QComboBox" name="cmbBaud">
+             <item><property name="text"><string>9600</string></property></item>
+             <item><property name="text"><string>19200</string></property></item>
+             <item><property name="text"><string>115200</string></property></item>
+            </widget>
+           </item>
+           <item row="0" column="8">
+            <widget class="QPushButton" name="btnConnect">
+             <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+             <property name="text"><string>连接</string></property>
+             <property name="variant" stdset="0"><string>primary</string></property>
+            </widget>
+           </item>
+           <item row="0" column="9">
+            <widget class="QPushButton" name="btnDisconnect">
+             <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+             <property name="text"><string>断开</string></property>
+             <property name="enabled"><bool>false</bool></property>
+            </widget>
+           </item>
+           <item row="1" column="0" colspan="10">
+            <widget class="QLabel" name="lblStatus">
+             <property name="text"><string>状态: 未连接</string></property>
+             <property name="styleSheet"><string>color: #6b7280; font-weight: bold;</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- 指令分类 + 参数区 -->
+        <item>
+         <widget class="QSplitter" name="splitterH">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+
+          <widget class="QListWidget" name="listCommands">
+           <property name="maximumWidth"><number>230</number></property>
+           <item><property name="text"><string>ESC/POS - 打印文本</string></property></item>
+           <item><property name="text"><string>ESC/POS - 条码</string></property></item>
+           <item><property name="text"><string>ESC/POS - 二维码</string></property></item>
+           <item><property name="text"><string>ESC/POS - 格式控制</string></property></item>
+           <item><property name="text"><string>ESC/POS - 切纸</string></property></item>
+           <item><property name="text"><string>ESC/POS - 走纸</string></property></item>
+           <item><property name="text"><string>ESC/POS - 初始化</string></property></item>
+           <item><property name="text"><string>ESC/POS - 自定义Hex</string></property></item>
+           <item><property name="text"><string>TSPL - 标签文本</string></property></item>
+           <item><property name="text"><string>TSPL - 条码</string></property></item>
+           <item><property name="text"><string>TSPL - 二维码</string></property></item>
+           <item><property name="text"><string>TSPL - 标签设置</string></property></item>
+           <item><property name="text"><string>TSPL - 打印</string></property></item>
+           <item><property name="text"><string>TSPL - 自定义Hex</string></property></item>
+           <item><property name="text"><string>ESC/POS - 一键小票全能测试</string></property></item>
+          </widget>
+
+          <widget class="QWidget" name="paramWidget">
+           <layout class="QFormLayout" name="paramLayout">
+            <property name="horizontalSpacing"><number>12</number></property>
+            <property name="verticalSpacing"><number>10</number></property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="lblParam1"><property name="text"><string>参数1:</string></property></widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QLineEdit" name="editParam1"/>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="lblParam2"><property name="text"><string>参数2:</string></property></widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QLineEdit" name="editParam2"/>
+            </item>
+            <item row="2" column="0">
+             <widget class="QLabel" name="lblParam3"><property name="text"><string>参数3:</string></property></widget>
+            </item>
+            <item row="2" column="1">
+             <widget class="QLineEdit" name="editParam3"/>
+            </item>
+            <item row="3" column="0" colspan="2">
+             <widget class="QTextEdit" name="editMultiLine">
+              <property name="maximumHeight"><number>150</number></property>
+              <property name="placeholderText"><string>多行文本/指令内容（如需）</string></property>
+             </widget>
+            </item>
+            <item row="4" column="0" colspan="2">
+             <widget class="QLabel" name="lblHint">
+              <property name="text"><string>请选择左侧指令项查看参数说明</string></property>
+             </widget>
+            </item>
+            <item row="5" column="0" colspan="2">
+             <widget class="QLabel" name="lblHexPreview">
+              <property name="text"><string>Hex 预览: (未生成)</string></property>
+              <property name="wordWrap"><bool>true</bool></property>
+             </widget>
+            </item>
+            <item row="6" column="0" colspan="2">
+             <widget class="QWidget" name="paperWidget" native="true">
+              <layout class="QHBoxLayout" name="paperLayout">
+               <property name="leftMargin"><number>0</number></property>
+               <property name="topMargin"><number>0</number></property>
+               <property name="rightMargin"><number>0</number></property>
+               <property name="bottomMargin"><number>0</number></property>
+               <item>
+                <widget class="QLabel" name="lblPaperWidth">
+                 <property name="text"><string>纸宽:</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="cmbPaperWidth">
+                 <item><property name="text"><string>58mm (384 点)</string></property></item>
+                 <item><property name="text"><string>80mm (576 点)</string></property></item>
+                </widget>
+               </item>
+               <item>
+                <spacer name="paperSpacer">
+                 <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                 <property name="sizeHint"><size><width>40</width><height>20</height></size></property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="7" column="0" colspan="2">
+             <widget class="QCheckBox" name="chkAutoCut">
+              <property name="text"><string>发送后自动切纸（ESC/POS 适用）</string></property>
+              <property name="checked"><bool>false</bool></property>
+             </widget>
+            </item>
+            <item row="8" column="0" colspan="2">
+             <widget class="QPushButton" name="btnSendCommand">
+              <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              <property name="minimumHeight"><number>36</number></property>
+              <property name="text"><string>发送指令</string></property>
+              <property name="variant" stdset="0"><string>primary</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+
+        <!-- 通信日志 -->
+        <item>
+         <widget class="QGroupBox" name="grpLog">
+          <property name="title"><string>通信日志</string></property>
+          <property name="maximumHeight"><number>220</number></property>
+          <layout class="QVBoxLayout" name="logLayout">
+           <property name="spacing"><number>10</number></property>
+           <item>
+            <widget class="QTextEdit" name="editLog">
+             <property name="readOnly"><bool>true</bool></property>
+             <property name="placeholderText"><string>发送/接收的指令数据将显示在此处...</string></property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="logBtnLayout">
+             <item><widget class="QPushButton" name="btnClearLog"><property name="text"><string>清空日志</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnSaveLog"><property name="text"><string>保存日志</string></property></widget></item>
+             <item><spacer name="logSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint"><size><width>40</width><height>20</height></size></property></spacer></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>HomePage</class>
+   <extends>QWidget</extends>
+   <header>homepage.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

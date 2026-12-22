@@ -1,0 +1,11 @@
+# 易印 EasyPrint - USB 打印机设备访问权限
+# 安装路径: /etc/udev/rules.d/99-easyprint-printers.rules
+# 作用: 允许普通用户（非 root）直接访问 USB 打印机设备节点
+
+# usblp 驱动创建的设备节点 /dev/usb/lp0 ~ lpN
+# MODE=0666 保证所有用户可读写；TAG+=uaccess 由 systemd-logind 给当前登录桌面用户授予 ACL
+KERNEL=="lp[0-9]*", MODE="0666", TAG+="uaccess"
+
+# libusb 直接访问的 USB 打印机接口（bInterfaceClass 07 = 打印机类）
+# 应用未来如改用 libusb 访问打印机时同样可用
+SUBSYSTEM=="usb", ATTR{bInterfaceClass}=="07", MODE="0666", TAG+="uaccess"
